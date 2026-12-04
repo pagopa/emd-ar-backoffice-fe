@@ -182,6 +182,7 @@ const it = {
         duplicateKey: 'Chiave duplicata',
         duplicateVersion: 'Versione già inserita',
         requiredIfVersion: 'Campo obbligatorio se aggiungi una versione',
+        noDots: 'Il carattere "." non è ammesso',
     },
 };
 
