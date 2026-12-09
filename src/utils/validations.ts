@@ -1,4 +1,4 @@
-import { URL_REGEX, NO_SPACES } from './constant';
+import { URL_REGEX, NO_SPACES, NO_DOTS } from './constant';
 import * as Yup from 'yup';
 import type { TFunction } from 'i18next';
 
@@ -54,6 +54,7 @@ export function buildValidationSchemas(t: TFunction) {
     const versionEntrySchema = Yup.object({
         versionKey: Yup.string()
             .required(t('validation.required'))
+            .matches(NO_DOTS, t('validation.noDots'))
             .matches(NO_SPACES, t('validation.noSpaces')),
         link: Yup.string()
             .matches(URL_REGEX, t('validation.invalidUrl'))

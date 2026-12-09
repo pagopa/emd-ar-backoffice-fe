@@ -182,6 +182,7 @@ const en = {
         duplicateKey: 'Duplicate key',
         duplicateVersion: 'Version already added',
         requiredIfVersion: 'Required if you add a version',
+        noDots: 'The character "." is not allowed',
     },
 };
 
