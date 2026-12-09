@@ -5,6 +5,7 @@ const LoadingScreen = ({ overlay = true }) => (
         display="flex"
         alignItems="center"
         justifyContent="center"
+        data-testid="loading-screen"
         sx={overlay ? {
             position: 'fixed',
             inset: 0,

@@ -35,10 +35,12 @@ const AssistanceDialog = ({ open, onClose }: AssistanceDialogProps) => {
 
     const providers = [
         {
+            testId: 'assistance-dialog-provider-outlook',
             label: 'Outlook 365',
             href: `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(email)}&subject=${subject}`,
         },
         {
+            testId: 'assistance-dialog-provider-external-app',
             label: t('header.assistancePopover.externalApp'),
             href: `mailto:${email}?subject=${subject}`,
         },
@@ -50,18 +52,20 @@ const AssistanceDialog = ({ open, onClose }: AssistanceDialogProps) => {
             onClose={handleClose}
             maxWidth="xs"
             fullWidth
+            data-testid="assistance-dialog"
         >
-            <DialogTitle variant="body1" fontWeight={600}>
+            <DialogTitle variant="body1" fontWeight={600} data-testid="assistance-dialog-title">
                 {t('header.assistancePopover.title')}
             </DialogTitle>
             <DialogContent>
-                <Typography variant="caption" color="text.secondary" display="block" mb={2}>
+                <Typography variant="caption" color="text.secondary" display="block" mb={2} data-testid="assistance-dialog-subtitle">
                     {t('header.assistancePopover.subtitle')}
                 </Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                     {providers.map((p) => (
                         <Button
                             key={p.label}
+                            data-testid={p.testId}
                             variant="outlined"
                             size="small"
                             component="a"
@@ -81,13 +85,14 @@ const AssistanceDialog = ({ open, onClose }: AssistanceDialogProps) => {
                         <Typography variant="caption" color="text.secondary" display="block">
                             {t('header.assistancePopover.orCopy')}
                         </Typography>
-                        <Typography variant="body2" fontWeight={500}>
+                        <Typography variant="body2" fontWeight={500} data-testid="assistance-dialog-email">
                             {email}
                         </Typography>
                     </Box>
                     <Tooltip title={t('header.assistancePopover.copy')} arrow>
                         <IconButton
                             size="small"
+                            data-testid="assistance-dialog-copy-button"
                             onClick={() => {
                                 void navigator.clipboard.writeText(email);
                                 handleProviderClick();

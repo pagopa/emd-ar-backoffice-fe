@@ -8,6 +8,7 @@ type Props = {
 const EnvironmentBanner = ({ message }: Props) => (
     <Box
         role="alert"
+        data-testid="environment-banner"
         sx={{
             width: '100%',
             backgroundColor: '#FFF5DA',
@@ -22,7 +23,7 @@ const EnvironmentBanner = ({ message }: Props) => (
         }}
     >
         <WarningIcon sx={{ color: '#614C15', fontSize: 18 }} />
-        <Typography variant="body2" sx={{ color: '#614C15', fontWeight: 600 }}>
+        <Typography variant="body2" sx={{ color: '#614C15', fontWeight: 600 }} data-testid="environment-banner-message">
             {message}
         </Typography>
     </Box>

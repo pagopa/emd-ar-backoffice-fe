@@ -30,10 +30,10 @@ const Home = () => {
     };
 
     return (
-        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column">
+        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column" data-testid="home-page">
 
             {/* Header */}
-            <Typography sx={{ ...sxSectionTitle, fontSize: '28px', lineHeight: '36px' }}>
+            <Typography sx={{ ...sxSectionTitle, fontSize: '28px', lineHeight: '36px' }} data-testid="home-title">
                 {t('home.title')}
             </Typography>
 
@@ -44,15 +44,16 @@ const Home = () => {
                 <Box display="flex" flexDirection="column" gap={3} flex={1}>
 
                     {/* and now? card */}
-                    <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                        <Typography sx={sxSectionTitle}>{t('home.nowCard.title')}</Typography>
-                        <Typography sx={{ ...sxFieldLabel, color: 'text.secondary' }}>
+                    <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }} data-testid="home-now-card">
+                        <Typography sx={sxSectionTitle} data-testid="home-now-card-title">{t('home.nowCard.title')}</Typography>
+                        <Typography sx={{ ...sxFieldLabel, color: 'text.secondary' }} data-testid="home-now-card-description">
                             {t('home.nowCard.description')}
                         </Typography>
                         <Box>
                             <Button
                                 variant="contained"
                                 onClick={() => void navigate(ROUTES.CREDENTIALS)}
+                                data-testid="home-now-card-button"
                             >
                                 {t('home.nowCard.button')}
                             </Button>

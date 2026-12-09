@@ -113,8 +113,8 @@ export default function EndpointForm({ formik }: Readonly<{ formik: FormikProps<
     };
 
     return (
-        <Box>
-            <Box className="cardsForm" mb={3}>
+        <Box data-testid="endpoint-form">
+            <Box className="cardsForm" mb={3} data-testid="endpoint-form-endpoint-section">
                 <Box display="flex" alignItems="center" gap={1} mb={0.5}>
                     <Mail fontSize="small" style={{ color: '#BBC2D6' }} />
                     <Typography variant="subtitle1" fontWeight={600}>{t(`${ep}.title`)}</Typography>
@@ -131,7 +131,7 @@ export default function EndpointForm({ formik }: Readonly<{ formik: FormikProps<
                             value={values.webhookUrl} onChange={handleChange} onBlur={handleBlur}
                             error={touched.webhookUrl && Boolean(errors.webhookUrl)}
                             helperText={touched.webhookUrl && errors.webhookUrl}
-                            inputProps={{ maxLength: 2048 }}
+                            inputProps={{ maxLength: 2048, 'data-testid': 'endpoint-form-webhook-url' }}
                         />
                     </Grid>
                     <Grid item xs={12}>
@@ -142,11 +142,11 @@ export default function EndpointForm({ formik }: Readonly<{ formik: FormikProps<
                             value={values.authUrl} onChange={handleChange} onBlur={handleBlur}
                             error={touched.authUrl && Boolean(errors.authUrl)}
                             helperText={touched.authUrl && errors.authUrl}
-                            inputProps={{ maxLength: 2048 }}
+                            inputProps={{ maxLength: 2048, 'data-testid': 'endpoint-form-auth-url' }}
                         />
                     </Grid>
                     <Grid item xs={12}>
-                        <TextField fullWidth select disabled id="authType" name="authType"
+                        <TextField fullWidth select disabled id="authType" name="authType" data-testid="endpoint-form-auth-type"
                             label={t(`${ep}.authTypeLabel`)}
                             value={values.authType}
                             onChange={handleChange}
@@ -158,7 +158,7 @@ export default function EndpointForm({ formik }: Readonly<{ formik: FormikProps<
             </Box>
 
             {/* Deep link configuration */}
-            <Box className="cardsForm">
+            <Box className="cardsForm" data-testid="endpoint-form-deeplink-section">
                 <Box display="flex" alignItems="center" gap={1} mb={0.5}>
                     <Phone fontSize="small" style={{ color: '#BBC2D6' }} />
                     <Typography variant="subtitle1" fontWeight={600}>{t(`${dl}.title`)}</Typography>
@@ -166,12 +166,12 @@ export default function EndpointForm({ formik }: Readonly<{ formik: FormikProps<
                 <Typography variant="body2" color="text.secondary">
                     {t(`${dl}.description`)}
                 </Typography>
-                <RadioGroup row name="deepLinkType" value={values.deepLinkType}
+                <RadioGroup row name="deepLinkType" value={values.deepLinkType} data-testid="endpoint-form-deeplink-type"
                     onChange={(e) => handleDeepLinkTypeChange(e.target.value)}
                     sx={{ gap: 18, paddingY: '24px' }}
                 >
-                    <FormControlLabel value="universale" control={<CustomRadio />} label={t(`${dl}.universal`)} />
-                    <FormControlLabel value="specifico" control={<CustomRadio />} label={t(`${dl}.perDevice`)} />
+                    <FormControlLabel value="universale" control={<CustomRadio />} label={t(`${dl}.universal`)} data-testid="endpoint-form-deeplink-universal" />
+                    <FormControlLabel value="specifico" control={<CustomRadio />} label={t(`${dl}.perDevice`)} data-testid="endpoint-form-deeplink-per-device" />
                 </RadioGroup>
 
                 {/* Universal deep link */}

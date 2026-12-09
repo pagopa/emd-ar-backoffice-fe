@@ -30,7 +30,7 @@ export function DeepLinkUniversal({
     const dl = 'onboarding.step1.deepLink';
 
     return (
-        <Box>
+        <Box data-testid="deeplink-universal">
             <TextField
                 fullWidth
                 required
@@ -41,15 +41,16 @@ export function DeepLinkUniversal({
                 onBlur={onFallBackBlur}
                 error={Boolean(touched?.fallBackLink && errors?.fallBackLink)}
                 helperText={touched?.fallBackLink && errors?.fallBackLink}
-                inputProps={{ maxLength: 2048 }}
+                inputProps={{ maxLength: 2048, 'data-testid': 'deeplink-universal-fallback-link' }}
                 sx={{ mb: 2 }}
             />
 
             {versions.map((version, index) => (
-                <Grid container spacing={2} alignItems="flex-start" key={index}>
+                <Grid container spacing={2} alignItems="flex-start" key={index} data-testid={`deeplink-universal-version-${index}`}>
                     <Grid item sx={{ width: 190, flexShrink: 0 }}>
                         <VersioneField
                             showTooltip={index === 0}
+                            testId={`deeplink-universal-version-${index}-key`}
                             value={version.versionKey}
                             onChange={(val) => onVersionChange(index, 'versionKey', val)}
                             error={Boolean(errors?.versions?.[index]?.versionKey)}
@@ -66,12 +67,13 @@ export function DeepLinkUniversal({
                             onBlur={() => onVersionBlur(index, 'link')}
                             error={Boolean(errors?.versions?.[index]?.link)}
                             helperText={errors?.versions?.[index]?.link || ' '}
-                            inputProps={{ maxLength: 2048 }}
+                            inputProps={{ maxLength: 2048, 'data-testid': `deeplink-universal-version-${index}-link` }}
                         />
                     </Grid>
                     <Grid item xs="auto">
                         <IconButton
                             onClick={() => onRemoveVersion(index)}
+                            data-testid={`deeplink-universal-version-${index}-remove`}
                             aria-label={t(`${dl}.removeVersion`)}
                             sx={{ alignContent: 'center' }}
                         >
@@ -81,7 +83,13 @@ export function DeepLinkUniversal({
                 </Grid>
             ))}
 
-            <ButtonNaked color="primary" startIcon={<AddIcon />} onClick={onAddVersion} size="small">
+            <ButtonNaked
+                color="primary"
+                startIcon={<AddIcon />}
+                onClick={onAddVersion}
+                size="small"
+                data-testid="deeplink-universal-add-version"
+            >
                 {t(`${dl}.addVersion`)}
             </ButtonNaked>
         </Box>

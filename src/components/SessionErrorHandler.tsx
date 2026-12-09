@@ -20,21 +20,21 @@ export default function SessionErrorHandler() {
 
 
     return (
-        <Dialog open>
-            <DialogTitle>
+        <Dialog open data-testid="session-error-dialog">
+            <DialogTitle data-testid="session-error-title">
                 {error === 'UNAUTHORIZED'
                     ? t('sessionError.unauthorized.title')
                     : t('sessionError.forbidden.title')}
             </DialogTitle>
             <DialogContent>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="text.secondary" data-testid="session-error-message">
                     {error === 'UNAUTHORIZED'
                         ? t('sessionError.unauthorized.message')
                         : t('sessionError.forbidden.message')}
                 </Typography>
             </DialogContent>
             <DialogActions>
-                <Button variant="outlined" href={arUrl}>
+                <Button variant="outlined" href={arUrl} data-testid="session-error-back-button">
                     {t('commonLabel.backToArea')}
                 </Button>
             </DialogActions>

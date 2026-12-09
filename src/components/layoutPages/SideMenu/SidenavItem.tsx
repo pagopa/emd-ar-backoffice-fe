@@ -11,6 +11,7 @@ type Props = {
     href?: string;
     target?: string;
     collapsed?: boolean;
+    testId?: string;
 };
 
 export default function SidenavItem({
@@ -22,12 +23,14 @@ export default function SidenavItem({
     disabled = false,
     href,
     target,
-    collapsed = false
+    collapsed = false,
+    testId
 }: Readonly<Props>) {
     const isExternal = Boolean(href);
 
     return (
         <ListItemButton
+            data-testid={testId}
             selected={isSelected && !isExternal}
             disabled={disabled}
             onClick={handleClick}

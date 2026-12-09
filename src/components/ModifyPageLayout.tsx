@@ -40,29 +40,30 @@ const ModifyPageLayout = <T,>({
                 onConfirm={onConfirmExit}
                 onCancel={onCancelExit}
             />
-            <Box component="main" flex={1} display="flex" justifyContent="center" px={2} py={4}>
+            <Box component="main" flex={1} display="flex" justifyContent="center" px={2} py={4} data-testid="modify-page">
                 <Box width="100%" maxWidth={760}>
-                    <Typography variant="h4" fontWeight={700} mb={1.5}>
+                    <Typography variant="h4" fontWeight={700} mb={1.5} data-testid="modify-page-title">
                         {t(titleKey)}
                     </Typography>
-                    <Typography variant="caption" color="error" display="block" mb={3}>
+                    <Typography variant="caption" color="error" display="block" mb={3} data-testid="modify-page-required-fields">
                         {t('commonLabel.requiredField')}
                     </Typography>
 
-                    <form onSubmit={formik.handleSubmit} noValidate>
-                        <Paper elevation={0} variant="outlined" sx={{ borderRadius: 2, p: { xs: 2 } }}>
-                            <Typography variant="h6" fontWeight={700} mb={3}>
+                    <form onSubmit={formik.handleSubmit} noValidate data-testid="modify-page-form">
+                        <Paper elevation={0} variant="outlined" sx={{ borderRadius: 2, p: { xs: 2 } }} data-testid="modify-page-card">
+                            <Typography variant="h6" fontWeight={700} mb={3} data-testid="modify-page-card-title">
                                 {t(cardTitleKey)}
                             </Typography>
                             {loading ? skeleton : children}
                         </Paper>
 
                         <Box display="flex" justifyContent="space-between" mt={4}>
-                            <Button variant="outlined" onClick={() => void navigate(cancelRoute)}>
+                            <Button variant="outlined" onClick={() => void navigate(cancelRoute)} data-testid="modify-page-cancel-button">
                                 {t('commonLabel.cancel')}
                             </Button>
                             <Button
                                 type="submit"
+                                data-testid="modify-page-save-button"
                                 variant="contained"
                                 disabled={formik.isSubmitting}
                                 endIcon={

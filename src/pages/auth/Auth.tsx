@@ -80,22 +80,24 @@ const Auth = () => {
                 justifyContent="center"
                 minHeight="100vh"
                 gap={2}
+                data-testid="auth-error"
             >
-                <Typography variant="h6" color="error">
+                <Typography variant="h6" color="error" data-testid="auth-error-title">
                     {state === 'error' ? t('auth.error.title') : t('auth.checkFailed.title')}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" textAlign="center">
+                <Typography variant="body2" color="text.secondary" textAlign="center" data-testid="auth-error-description">
                     {state === 'error' ? t('auth.error.description') : t('auth.checkFailed.description')}
                     {' '}
-                    <Link href={CONFIG.AR_BASE_URL + '/auth'} underline="always" color="primary">
+                    <Link href={CONFIG.AR_BASE_URL + '/auth'} underline="always" color="primary" data-testid="auth-error-back-link">
                         {t('commonLabel.backToArea')}
                     </Link>
                 </Typography>
                 {CONFIG.ASSISTANCE_EMAIL && urlToken && (
-                    <Typography variant="body2" color="text.secondary" textAlign="center">
+                    <Typography variant="body2" color="text.secondary" textAlign="center" data-testid="auth-error-persists-info">
                         {t('error.persistsInfo')}{' '}
                         <Link
                             component="button"
+                            data-testid="auth-error-assistance-button"
                             underline="always"
                             color="primary"
                             variant="body2"
@@ -123,12 +125,13 @@ const Auth = () => {
             justifyContent="center"
             minHeight="100vh"
             gap={3}
+            data-testid="auth-loading"
         >
-            <CircularProgress size={48} />
-            <Typography variant="h6" component="h1">
+            <CircularProgress size={48} data-testid="auth-loading-spinner" />
+            <Typography variant="h6" component="h1" data-testid="auth-loading-title">
                 {t('auth.loading')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="text.secondary" data-testid="auth-loading-description">
                 {t('auth.loadingDescription')}
             </Typography>
         </Box>

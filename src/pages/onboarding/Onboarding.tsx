@@ -144,24 +144,25 @@ const Onboarding = () => {
     };
 
     return (
-        <Box component="main" flex={1} display="flex" justifyContent="center" px={2} py={4}>
+        <Box component="main" flex={1} display="flex" justifyContent="center" px={2} py={4} data-testid="onboarding-page">
             <Box width="100%" maxWidth={760}>
 
-                <Typography variant="h4" fontWeight={700} mb={1.5}>
+                <Typography variant="h4" fontWeight={700} mb={1.5} data-testid="onboarding-title">
                     {t('onboarding.page.title')}
                 </Typography>
-                <Typography variant="caption" color="error" display="block" mb={3}>
+                <Typography variant="caption" color="error" display="block" mb={3} data-testid="onboarding-required-fields">
                     {t('commonLabel.requiredField')}
                 </Typography>
 
                 {/* Stepper MUI standard */}
                 <Stepper
+                    data-testid="onboarding-stepper"
                     activeStep={activeStep}
                     connector={<ColoredConnector />}
                     sx={{ mb: 3, width: '100%', alignItems: 'center' }}
                 >
                     {STEPS.map((label, index) => (
-                        <Step key={label} sx={{ p: 0, flex: 0, paddingInline: 1 }}>
+                        <Step key={label} sx={{ p: 0, flex: 0, paddingInline: 1 }} data-testid={`onboarding-step-${index}`}>
                             <StepLabel
                                 sx={{
                                     flexDirection: 'column',
@@ -180,10 +181,10 @@ const Onboarding = () => {
                     ))}
                 </Stepper>
 
-                <form onSubmit={formik.handleSubmit} noValidate>
+                <form onSubmit={formik.handleSubmit} noValidate data-testid="onboarding-form">
                     {/* Card */}
-                    <Paper elevation={0} variant="outlined" sx={{ borderRadius: 2, p: { xs: 2 } }}>
-                        <Typography variant="h6" fontWeight={700} mb={3}>
+                    <Paper elevation={0} variant="outlined" sx={{ borderRadius: 2, p: { xs: 2 } }} data-testid="onboarding-card">
+                        <Typography variant="h6" fontWeight={700} mb={3} data-testid="onboarding-card-title">
                             {STEPS[activeStep]}
                         </Typography>
                         {renderStep()}
@@ -196,6 +197,7 @@ const Onboarding = () => {
                                 <Button
                                     variant="outlined"
                                     onClick={handleBack}
+                                    data-testid="onboarding-back-button"
                                     sx={{ gap: '8px' }}
                                 >
                                     <Back style={{ width: 24, height: 24 }} />
@@ -206,6 +208,7 @@ const Onboarding = () => {
                         }
                         <Button
                             type="submit"
+                            data-testid="onboarding-submit-button"
                             variant="contained"
                             disabled={formik.isSubmitting}
                             endIcon={formik.isSubmitting ? <CircularProgress size={16} color="inherit" /> : undefined}

@@ -22,12 +22,14 @@ const Layout = ({ children, showSidebar = false }: Props) => {
             gridTemplateRows="auto 1fr auto"
             gridTemplateAreas={`"header" "body" "footer"`}
             minHeight="100vh"
+            data-testid="layout"
         >
-            <Box gridArea="header">
+            <Box gridArea="header" data-testid="layout-header">
                 <PagoPaHeader />
             </Box>
             <Box
                 gridArea="body"
+                data-testid="layout-body"
                 display="grid"
                 gridTemplateColumns={
                     showSidebar
@@ -39,7 +41,7 @@ const Layout = ({ children, showSidebar = false }: Props) => {
                 sx={{ transition: 'grid-template-columns 0.2s ease' }}
             >
                 {showSidebar && (
-                    <Box gridColumn="auto" sx={{ backgroundColor: 'background.paper', height: '100%' }}>
+                    <Box gridColumn="auto" sx={{ backgroundColor: 'background.paper', height: '100%' }} data-testid="layout-sidebar">
                         <SideMenu
                             collapsed={sidebarCollapsed}
                             onToggleCollapse={() => setSidebarCollapsed(prev => !prev)}
@@ -48,6 +50,7 @@ const Layout = ({ children, showSidebar = false }: Props) => {
                 )}
                 <Box
                     gridColumn="auto"
+                    data-testid="layout-content"
                     sx={{ backgroundColor: '#F5F5F5' }}
                     display="grid"
                     justifyContent="center"
@@ -56,7 +59,7 @@ const Layout = ({ children, showSidebar = false }: Props) => {
                     {children}
                 </Box>
             </Box>
-            <Box gridArea="footer">
+            <Box gridArea="footer" data-testid="layout-footer">
                 <PagoPaFooter />
             </Box>
         </Box>

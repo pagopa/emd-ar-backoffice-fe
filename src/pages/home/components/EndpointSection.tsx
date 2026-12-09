@@ -16,10 +16,10 @@ export const EndpointSection = ({ messageUrl, authenticationUrl, authenticationT
     const { t } = useTranslation();
 
     return (
-        <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }} data-testid="home-endpoint-section">
             <Box display="flex" justifyContent="space-between" alignItems="center">
-                <Typography sx={sxSectionTitle}>{t('home.endpointSection.title')}</Typography>
-                <ButtonNaked onClick={onModify} color="primary" style={{ display: 'flex', gap: 8 }}>
+                <Typography sx={sxSectionTitle} data-testid="home-endpoint-section-title">{t('home.endpointSection.title')}</Typography>
+                <ButtonNaked onClick={onModify} color="primary" style={{ display: 'flex', gap: 8 }} data-testid="home-endpoint-section-modify-button">
                     <ModifyIcon fontSize="small" />
                     <Typography variant="label">{t('commonLabel.modify')}</Typography>
                 </ButtonNaked>
@@ -29,7 +29,7 @@ export const EndpointSection = ({ messageUrl, authenticationUrl, authenticationT
                 <Typography sx={{ ...sxFieldLabel, color: 'text.secondary' }}>
                     {t('home.endpointSection.messageUrl')}
                 </Typography>
-                <Typography sx={sxFieldValue}>{messageUrl}</Typography>
+                <Typography sx={sxFieldValue} data-testid="home-endpoint-section-message-url">{messageUrl}</Typography>
                 <Divider sx={{ marginTop: 0.5 }} />
             </Box>
 
@@ -37,7 +37,7 @@ export const EndpointSection = ({ messageUrl, authenticationUrl, authenticationT
                 <Typography sx={{ ...sxFieldLabel, color: 'text.secondary' }}>
                     {t('home.endpointSection.authUrl')}
                 </Typography>
-                <Typography sx={sxFieldValue}>{authenticationUrl}</Typography>
+                <Typography sx={sxFieldValue} data-testid="home-endpoint-section-auth-url">{authenticationUrl}</Typography>
                 <Divider sx={{ marginTop: 0.5 }} />
             </Box>
 
@@ -46,7 +46,7 @@ export const EndpointSection = ({ messageUrl, authenticationUrl, authenticationT
                     {t('home.endpointSection.authType')}
                 </Typography>
                 <Box>
-                    <Chip label={authenticationType} size="small" />
+                    <Chip label={authenticationType} size="small" data-testid="home-endpoint-section-auth-type" />
                 </Box>
             </Box>
         </Paper>
