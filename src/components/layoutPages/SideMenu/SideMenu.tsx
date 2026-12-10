@@ -32,6 +32,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
             display="flex"
             flexDirection="column"
             justifyContent="space-between"
+            data-testid="side-menu"
             sx={{
                 backgroundColor: 'background.paper', height: '100%',
                 overflow: 'hidden',
@@ -41,6 +42,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
                 <List data-testid="list-test">
                     <SidenavItem
                         title={t('sideMenu.overview')}
+                        testId="side-menu-overview"
                         icon={DasboardIcon}
                         level={0}
                         collapsed={collapsed}
@@ -49,6 +51,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
                     />
                     <SidenavItem
                         title={t('sideMenu.credentials')}
+                        testId="side-menu-credentials"
                         icon={CredentialIcon}
                         level={0}
                         collapsed={collapsed}
@@ -58,6 +61,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
                     <Box border={1} borderColor="#F5F5F5" marginY={1} />
                     <SidenavItem
                         title={t('sideMenu.users')}
+                        testId="side-menu-users"
                         icon="/icons/users.svg"
                         level={0}
                         collapsed={collapsed}
@@ -66,6 +70,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
                     />
                     <SidenavItem
                         title={t('sideMenu.groups')}
+                        testId="side-menu-groups"
                         icon="/icons/groups.svg"
                         level={0}
                         collapsed={collapsed}
@@ -77,7 +82,7 @@ export default function SideMenu({ collapsed, onToggleCollapse }: SideMenuProps)
 
             {/* Toggle button */}
             <Box>
-                <ListItemButton onClick={onToggleCollapse} sx={{ justifyContent: 'flex-start' }}>
+                <ListItemButton onClick={onToggleCollapse} sx={{ justifyContent: 'flex-start' }} data-testid="side-menu-toggle-button">
                     <ListItemIcon sx={{ minWidth: collapsed ? 'auto' : 40 }}>
                         <MenuIcon sx={{ color: 'primary.main' }} />
                     </ListItemIcon>

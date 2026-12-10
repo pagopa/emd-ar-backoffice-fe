@@ -69,7 +69,7 @@ const PagopaHeader = () => {
     };
 
     return (
-        <Box component="header" sx={{
+        <Box component="header" data-testid="pagopa-header" sx={{
             backgroundColor: "white",
             '& .MuiAvatar-root': {
                 backgroundColor: 'transparent',

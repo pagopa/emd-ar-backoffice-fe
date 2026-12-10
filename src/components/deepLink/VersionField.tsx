@@ -8,12 +8,14 @@ export function VersioneField({
     error,
     helperText,
     showTooltip = false,
+    testId,
 }: Readonly<{
     value: string;
     onChange: (v: string) => void;
     error?: boolean;
     helperText?: string;
     showTooltip?: boolean;
+    testId?: string;
 }>) {
     const { t } = useTranslation();
     const dl = 'onboarding.step1.deepLink';
@@ -28,7 +30,7 @@ export function VersioneField({
             onChange={(e) => onChange(e.target.value)}
             error={error}
             helperText={helperText}
-            inputProps={{ maxLength: 50 }}
+            inputProps={{ maxLength: 50, 'data-testid': testId }}
             InputProps={
                 showTooltip
                     ? {

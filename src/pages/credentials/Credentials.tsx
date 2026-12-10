@@ -49,12 +49,12 @@ const Credentials = () => {
         extractTppFields(tppCredentials?.bodyAdditionalProperties);
 
     return (
-        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column">
+        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column" data-testid="credentials-page">
 
             {/* Header */}
             <Box display="flex" flexDirection="column" gap="16px">
-                <Typography variant="h4">{t('credentials.title')}</Typography>
-                <Typography variant="subtitle2">
+                <Typography variant="h4" data-testid="credentials-title">{t('credentials.title')}</Typography>
+                <Typography variant="subtitle2" data-testid="credentials-subtitle">
                     {t('credentials.subtitle')}
                 </Typography>
             </Box>
@@ -63,6 +63,7 @@ const Credentials = () => {
             {pagoPaCredentials && (
                 <CredentialsSection
                     title={t('credentials.pagopa')}
+                    testId="credentials-pagopa"
                     clientId={pagoPaCredentials.clientId}
                     clientSecret={pagoPaCredentials.clientSecret}
                     grantType={pagoPaCredentials.grantType}
@@ -71,9 +72,9 @@ const Credentials = () => {
 
             {/* TPP ID */}
             {tppId && (
-                <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <Paper elevation={0} sx={{ borderRadius: 2, p: 3, display: 'flex', flexDirection: 'column', gap: 2 }} data-testid="credentials-tpp-id-section">
                     <Typography variant="h6">TPP ID</Typography>
-                    <ReadonlyField label="" value={tppId} />
+                    <ReadonlyField label="" value={tppId} testId="credentials-tpp-id" />
                 </Paper>
             )}
 
@@ -81,6 +82,7 @@ const Credentials = () => {
             {tppCredentials && (
                 <CredentialsSection
                     title={t('credentials.tpp')}
+                    testId="credentials-tpp"
                     clientId={tppClientId}
                     clientSecret={tppClientSecret}
                     grantType={tppGrantType}

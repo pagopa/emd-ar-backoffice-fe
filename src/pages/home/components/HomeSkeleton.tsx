@@ -2,7 +2,7 @@ import { Box, Paper, Skeleton } from "@mui/material";
 import { SectionSkeleton } from "../../../components/SectionSkeleton";
 
 const HomeSkeleton = () => (
-    <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column">
+    <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column" data-testid="home-skeleton">
 
         {/* Header */}
 

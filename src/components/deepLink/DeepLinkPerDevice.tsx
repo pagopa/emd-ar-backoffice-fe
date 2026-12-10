@@ -29,8 +29,8 @@ export function DeepLinkPerDevice({
     return (
         <Box>
             {devices.map((device, deviceIndex) => (
-                <Box key={device.so} mt={deviceIndex === 0 ? 0 : 3} mb={2}>
-                    <Typography variant="labelDevice" mb={2}>{device.so}</Typography>
+                <Box key={device.so} mt={deviceIndex === 0 ? 0 : 3} mb={2} data-testid={`deeplink-device-${device.so.toLowerCase()}`}>
+                    <Typography variant="labelDevice" mb={2} data-testid={`deeplink-device-${device.so.toLowerCase()}-label`}>{device.so}</Typography>
 
                     <Grid container spacing={2} alignItems="flex-start" mb={2}>
                         <Grid item sx={{ width: 160, flexShrink: 0 }}>
@@ -44,6 +44,7 @@ export function DeepLinkPerDevice({
                                 value={device.fallBackLink}
                                 onChange={(e) => onFallBackChange(deviceIndex, e.target.value)}
                                 onBlur={() => onFallBackBlur(deviceIndex)}
+                                inputProps={{ 'data-testid': `deeplink-device-${device.so.toLowerCase()}-fallback-link` }}
                                 error={Boolean(touched?.[deviceIndex]?.fallBackLink && errors?.[deviceIndex]?.fallBackLink)}
                                 helperText={touched?.[deviceIndex]?.fallBackLink && errors?.[deviceIndex]?.fallBackLink}
                             />
@@ -51,10 +52,11 @@ export function DeepLinkPerDevice({
                     </Grid>
 
                     {device.versions.map((version, versionIndex) => (
-                        <Grid container spacing={2} alignItems="flex-start" key={versionIndex} mb={2}>
+                        <Grid container spacing={2} alignItems="flex-start" key={versionIndex} mb={2} data-testid={`deeplink-device-${device.so.toLowerCase()}-version-${versionIndex}`}>
                             <Grid item sx={{ width: 160, flexShrink: 0 }}>
                                 <VersioneField
                                     showTooltip={versionIndex === 0}
+                                    testId={`deeplink-device-${device.so.toLowerCase()}-version-${versionIndex}-key`}
                                     value={version.versionKey}
                                     onChange={(val) => onVersionChange(deviceIndex, versionIndex, 'versionKey', val)}
                                     error={Boolean(errors?.[deviceIndex]?.versions?.[versionIndex]?.versionKey)}
@@ -69,6 +71,7 @@ export function DeepLinkPerDevice({
                                     value={version.link}
                                     onChange={(e) => onVersionChange(deviceIndex, versionIndex, 'link', e.target.value)}
                                     onBlur={() => onVersionBlur(deviceIndex, versionIndex, 'link')}
+                                    inputProps={{ 'data-testid': `deeplink-device-${device.so.toLowerCase()}-version-${versionIndex}-link` }}
                                     error={Boolean(
                                         touched?.[deviceIndex]?.versions?.[versionIndex]?.link &&
                                         errors?.[deviceIndex]?.versions?.[versionIndex]?.link
@@ -82,6 +85,7 @@ export function DeepLinkPerDevice({
                             <Grid item xs="auto">
                                 <IconButton
                                     onClick={() => onRemoveVersion(deviceIndex, versionIndex)}
+                                    data-testid={`deeplink-device-${device.so.toLowerCase()}-version-${versionIndex}-remove`}
                                     aria-label={t(`${dl}.removeVersion`)}
                                     sx={{ alignContent: 'center' }}
                                 >
@@ -92,7 +96,8 @@ export function DeepLinkPerDevice({
                     ))}
 
                     <ButtonNaked color="primary" startIcon={<AddIcon />}
-                        onClick={() => onAddVersion(deviceIndex)} size="small">
+                        onClick={() => onAddVersion(deviceIndex)} size="small"
+                        data-testid={`deeplink-device-${device.so.toLowerCase()}-add-version`}>
                         {t(`${dl}.addVersion`)}
                     </ButtonNaked>
                 </Box>

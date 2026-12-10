@@ -4,7 +4,7 @@ import { SectionSkeleton } from "../../../components/SectionSkeleton";
 const CredentialsSkeleton = () => {
 
     return (
-        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column">
+        <Box display="flex" sx={{ padding: 3, gap: 3 }} flexDirection="column" data-testid="credentials-skeleton">
             <Box display="flex" flexDirection="column" gap="16px">
                 <Skeleton variant="text" width={180} height={40} />
                 <Skeleton variant="text" width="60%" height={24} />

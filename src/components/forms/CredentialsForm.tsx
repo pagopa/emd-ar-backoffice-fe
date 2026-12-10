@@ -46,9 +46,9 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
     const urlTouched = (touched.urlParams ?? []) as Array<{ name?: boolean; value?: boolean } | undefined>;
 
     return (
-        <Box>
+        <Box data-testid="credentials-form">
             {/* Access Credentials TPP */}
-            <Box className="cardsForm" mb={3}>
+            <Box className="cardsForm" mb={3} data-testid="credentials-form-access-section">
                 <Box display="flex" alignItems="center" gap={1} mb={0.5}>
                     <CredentialIcon fontSize="small" style={{ color: '#BBC2D6' }} />
                     <Typography variant="subtitle1" fontWeight={600}>{t(`${cr}.title`)}</Typography>
@@ -65,7 +65,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                             name="clientId"
                             label="Client ID"
                             required
-                            inputProps={{ maxLength: 256, autoComplete: 'new-password' }}
+                            inputProps={{ maxLength: 256, autoComplete: 'new-password', 'data-testid': 'credentials-form-client-id' }}
                             value={values.clientId}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -82,7 +82,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                             label="Client Secret"
                             required
                             type={isSecretVisible ? 'text' : 'password'}
-                            inputProps={{ maxLength: 256, autoComplete: 'new-password' }}
+                            inputProps={{ maxLength: 256, autoComplete: 'new-password', 'data-testid': 'credentials-form-client-secret' }}
                             value={values.clientSecret}
                             onChange={handleChange}
                             onBlur={handleBlur}
@@ -93,6 +93,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                                     <InputAdornment position="end">
                                         <IconButton
                                             aria-label={isSecretVisible ? t(`${cr}.hideSecret`) : t(`${cr}.showSecret`)}
+                                            data-testid="credentials-form-toggle-secret"
                                             onClick={() => setIsSecretVisible((prev) => !prev)}
                                             edge="end"
                                         >
@@ -110,6 +111,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                             select
                             id="grantType"
                             name="grantType"
+                            data-testid="credentials-form-grant-type"
                             label="Grant type"
                             value={values.grantType}
                             onChange={handleChange}
@@ -124,7 +126,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
 
 
             {/* Additional Parameter (BODY)*/}
-            <Box className="cardsForm" mb={3}>
+            <Box className="cardsForm" mb={3} data-testid="credentials-form-body-params-section">
                 <Box mb={2}>
                     <Box display="flex" alignItems="center" gap={1} mb={0.5}>
                         <img src="/icons/integration_instructions.svg" alt="" aria-hidden="true" style={{ width: 24, height: 24 }} />
@@ -133,7 +135,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                     <Typography variant="body2" color="text.secondary" mb={2}>{t(`${bp}.description`)}</Typography>
                     <Grid container spacing={2}>
                         {values.bodyParams.map((param, index) => (
-                            <Grid item xs={12} key={index}>
+                            <Grid item xs={12} key={index} data-testid={`credentials-form-body-param-${index}`}>
                                 <Box display="flex" gap={2} alignItems="flex-start">
                                     <TextField
                                         size="small"
@@ -145,7 +147,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                                         error={bodyTouched[index]?.name && Boolean(bodyErrors[index]?.name)}
                                         helperText={bodyTouched[index]?.name && bodyErrors[index]?.name}
                                         sx={{ flex: 1 }}
-                                        inputProps={{ maxLength: 256 }}
+                                        inputProps={{ maxLength: 256, 'data-testid': `credentials-form-body-param-${index}-name` }}
                                     />
                                     <TextField
                                         size="small"
@@ -157,9 +159,10 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                                         error={bodyTouched[index]?.value && Boolean(bodyErrors[index]?.value)}
                                         helperText={bodyTouched[index]?.value && bodyErrors[index]?.value}
                                         sx={{ flex: 2 }}
-                                        inputProps={{ maxLength: 512 }}
+                                        inputProps={{ maxLength: 512, 'data-testid': `credentials-form-body-param-${index}-value` }}
                                     />
                                     <IconButton aria-label={t(`${bp}.removeParam`)} onClick={() => removeBodyParam(index)}
+                                        data-testid={`credentials-form-body-param-${index}-remove`}
                                         sx={{ alignContent: 'center' }}>
                                         <img src="/icons/delete.svg" alt="" aria-hidden="true" style={{ width: 24, height: 24 }} />
                                     </IconButton>
@@ -168,14 +171,14 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                         ))}
                     </Grid>
                 </Box>
-                <Button startIcon={<AddIcon />} onClick={addBodyParam} size="small"
+                <Button startIcon={<AddIcon />} onClick={addBodyParam} size="small" data-testid="credentials-form-add-body-param"
                     sx={{ textTransform: 'none', padding: 0 }}>
                     {t(`${bp}.addParam`)}
                 </Button>
             </Box>
 
             {/* Additional Parameter (URL)*/}
-            <Box className="cardsForm" mb={3}>
+            <Box className="cardsForm" mb={3} data-testid="credentials-form-url-params-section">
                 <Box mb={2}>
                     <Box display="flex" alignItems="center" gap={1} mb={0.5}>
                         <UrlIcon fontSize="small" style={{ color: '#BBC2D6' }} />
@@ -184,7 +187,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                     <Typography variant="body2" color="text.secondary" mb={2}>{t(`${up}.description`)}</Typography>
                     <Grid container spacing={2}>
                         {values.urlParams.map((param, index) => (
-                            <Grid item xs={12} key={index}>
+                            <Grid item xs={12} key={index} data-testid={`credentials-form-url-param-${index}`}>
                                 <Box display="flex" gap={2} alignItems="flex-start">
                                     <TextField
                                         size="small"
@@ -196,6 +199,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                                         error={urlTouched[index]?.name && Boolean(urlErrors[index]?.name)}
                                         helperText={urlTouched[index]?.name && urlErrors[index]?.name}
                                         sx={{ flex: 1 }}
+                                        inputProps={{ 'data-testid': `credentials-form-url-param-${index}-name` }}
                                     />
                                     <TextField
                                         size="small"
@@ -207,8 +211,10 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                                         error={urlTouched[index]?.value && Boolean(urlErrors[index]?.value)}
                                         helperText={urlTouched[index]?.value && urlErrors[index]?.value}
                                         sx={{ flex: 2 }}
+                                        inputProps={{ 'data-testid': `credentials-form-url-param-${index}-value` }}
                                     />
                                     <IconButton onClick={() => removeUrlParam(index)} aria-label={t(`${up}.removeParam`)}
+                                        data-testid={`credentials-form-url-param-${index}-remove`}
                                         sx={{ alignContent: 'center' }}>
                                         <img src="/icons/delete.svg" alt="" aria-hidden="true" style={{ width: 24, height: 24 }} />
                                     </IconButton>
@@ -217,7 +223,7 @@ export default function CredentialsForm({ formik }: Readonly<{ formik: FormikPro
                         ))}
                     </Grid>
                 </Box>
-                <Button startIcon={<AddIcon />} onClick={addUrlParam} size="small" sx={{ padding: 0 }}>
+                <Button startIcon={<AddIcon />} onClick={addUrlParam} size="small" sx={{ padding: 0 }} data-testid="credentials-form-add-url-param">
                     {t(`${up}.addParam`)}
                 </Button>
             </Box>
