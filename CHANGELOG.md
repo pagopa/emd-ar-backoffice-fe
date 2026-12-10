@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/pagopa/emd-ar-backoffice-fe/compare/v1.8.1...v1.8.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* [MMC-1438] Add validation of no dots on versionKey ([#85](https://github.com/pagopa/emd-ar-backoffice-fe/issues/85)) ([00505da](https://github.com/pagopa/emd-ar-backoffice-fe/commit/00505da12d0df280805cdefab72fc72de0187d76))
+
 ## [1.8.1](https://github.com/pagopa/emd-ar-backoffice-fe/compare/v1.8.0...v1.8.1) (2026-09-28)
 
 
